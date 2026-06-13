@@ -1,0 +1,443 @@
+/* =========================================================================
+ * HYPERION WEB v3 · AUCTORITAS · globals.css
+ *
+ * Rediseño total. Universo: Salk Institute + Banco de la República +
+ * Faubourg Saint-Honoré + cinematografía Tinker Tailor Soldier Spy.
+ *
+ * Tipografía: Instrument Sans (display+body) + Instrument Serif (editorial
+ * italic) + JetBrains Mono (metadata).
+ *
+ * Paleta sin cinnabar como firma. Acentos: north (azul pizarra nórdico) y
+ * auctoritas (dorado institucional muy raro). Cinnabar reservado para
+ * estampillas editoriales puntuales únicamente.
+ *
+ * Motion: easing curvado cinematográfico natural. Cero "easing lineal
+ * industrial" del v1/v2 — esa fue una sobreinterpretación mía.
+ * =======================================================================*/
+@import "tailwindcss";
+
+@theme {
+  /* ---------- Paleta v3 ---------- */
+  --color-obsidian: #0a0908;      /* negro con calidez sutil de archivo */
+  --color-graphite: #14151a;      /* superficie alterna, casi obsidian */
+  --color-concrete: #2a2b2e;      /* concreto frío Salk Institute */
+  --color-mist: #82858a;          /* gris medio nórdico, secondary text (subido de #696b6f a #82858a para pasar contraste AA ~4.9:1 sobre obsidian sin perder el tono apagado) */
+  --color-paper: #e8e5de;         /* off-white BanRep, papel de archivo */
+  --color-plasma: #f4f1ea;        /* blanco institucional principal */
+
+  /* Acentos cromáticos restringidos */
+  --color-north: #6b8aa4;         /* azul pizarra nórdico, único frío */
+  --color-north-deep: #3e5066;    /* north más oscuro para profundidad */
+  --color-auctoritas: #b8924a;    /* dorado institucional, raro */
+  --color-auctoritas-dim: #8a6c33;
+  --color-archive: #5a0f12;       /* cinnabar reservado a estampillas */
+
+  /* ---------- v5 · Azul eléctrico "volt" (acento Palantir, selectivo) ---------- */
+  --color-volt: #2e6bff;          /* azul eléctrico, sólo data-viz/CTA puntual */
+  --color-volt-dim: #1e4fcc;      /* volt apagado para hover/profundidad */
+
+  /* ---------- v5 · Paleta data-viz (tonos institucionales, no neón) ---------- */
+  --data-red: #e5484d;
+  --data-green: #46a758;
+  --data-amber: #d9a441;
+  --data-violet: #8e7be5;
+  --data-cyan: #5fb0c4;
+
+  /* ---------- v5 · Modo claro "documento" ---------- */
+  --color-bone: #eceae3;          /* papel claro de fondo para secciones light */
+  --color-ink: #14140f;           /* tinta casi negra para texto sobre bone */
+
+  /* Compatibilidad — algunos componentes legacy pueden referenciar */
+  --color-plasma-dim: var(--color-paper);
+  --color-gray-30: var(--color-mist);
+  --color-gray-40: #4a4c50;
+  --color-gray-70: #232529;
+  --color-data-cyan: var(--color-north);
+  --color-data-blue: var(--color-north-deep);
+  --color-sovereign: #0a2540;
+
+  /* ---------- Tipografía ----------
+   * Variables inyectadas por next/font:
+   *   --font-instrument-sans, --font-instrument-serif, --font-jetbrains-mono
+   */
+
+  /* ---------- Escala tipográfica editorial ---------- */
+  --text-micro: 10px;
+  --text-caption: 11px;
+  --text-xs: 12px;
+  --text-sm: 13.5px;
+  --text-base: 15.5px;
+  --text-lg: 17.5px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --text-4xl: 48px;
+  --text-5xl: 64px;
+  --text-6xl: 88px;
+  --text-display: clamp(96px, 14vw, 220px);
+  --text-hero: clamp(64px, 10vw, 160px);
+  --text-headline: clamp(48px, 7vw, 96px);
+  --text-number: clamp(120px, 18vw, 240px);
+
+  /* ---------- Espaciado institucional ---------- */
+  --spacing-section: 14rem;
+  --spacing-section-sm: 7rem;
+  --container-max: 1440px;
+  --container-narrow: 1080px;
+  --container-pad: 6vw;
+
+  /* ---------- Timing y easing canónicos ---------- */
+  --duration-instant: 150ms;
+  --duration-swift: 400ms;
+  --duration-slow: 800ms;
+  --duration-ceremonial: 1200ms;
+  --ease-cine: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inst: cubic-bezier(0.5, 0, 0.5, 1);
+}
+
+:root {
+  /* ---------- v5 · Sistema único de bordes y radios ----------
+   * Doctrina: una sola fuente de verdad para hairlines, bordes de panel y
+   * radios. Todo panel/card del kit de dashboards consume estos tokens para
+   * que los seams alineen y no haya dobles bordes ni radios inconsistentes. */
+  --hairline: rgba(232, 229, 222, 0.12);        /* divisor sutil sobre oscuro */
+  --hairline-strong: rgba(232, 229, 222, 0.2);  /* divisor marcado */
+  --panel-border: rgba(105, 107, 111, 0.18);    /* borde de contenedor/panel */
+  --r-panel: 2px;                               /* radio panel (casi recto) */
+  --r-pill: 100px;                              /* radio pill/badge */
+  --r-card: 4px;                                /* radio card */
+
+  /* v5 · Gradiente volt (azul eléctrico → cielo) para acentos de data-viz */
+  --gradient-volt: linear-gradient(135deg, #2e6bff 0%, #6ba4ff 100%);
+
+  /* Tokens liquid-glass institucional (Max Reed / Equilibrium adaptados a paleta v4) */
+  --glass-bg-obsidian: rgba(10, 9, 8, 0.62);
+  --glass-bg-graphite: rgba(20, 21, 26, 0.55);
+  --glass-bg-inverse: rgba(232, 229, 222, 0.6);
+  --glass-border: rgba(232, 229, 222, 0.12);
+  --glass-border-strong: rgba(232, 229, 222, 0.18);
+  --glass-shadow: inset 0 1px 0 0 rgba(232, 229, 222, 0.06);
+  --glass-blur: blur(14px) saturate(130%);
+
+  /* Gradientes complejos (no aceptados en @theme) */
+  --gradient-vignette: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 30%,
+    rgba(10, 9, 8, 0.92) 100%
+  );
+  --gradient-vignette-bottom: linear-gradient(
+    180deg,
+    transparent 40%,
+    rgba(10, 9, 8, 0.85) 90%,
+    rgba(10, 9, 8, 0.98) 100%
+  );
+  --gradient-vignette-top: linear-gradient(
+    180deg,
+    rgba(10, 9, 8, 0.85) 0%,
+    transparent 60%
+  );
+  --gradient-obs-graphite: linear-gradient(
+    180deg,
+    var(--color-obsidian) 0%,
+    var(--color-graphite) 100%
+  );
+
+  /* Grain noise SVG sutil (filtro de papel de archivo, opacity baja) */
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.94 0 0 0 0 0.91 0 0 0 0 0.86 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* ---------- v5 · Ola2 · Patrón rayado + spacing asimétrico ----------
+   * --hatch: rayado diagonal reutilizable (planos técnicos Palantir).
+   * Consúmelo con `background: var(--hatch)` donde quieras la textura.
+   * --pad-asym-1/2: paddings verticales grandes y DISTINTOS para componer
+   * secciones no simétricas (se reducen en la sección responsiva). */
+  --hatch: repeating-linear-gradient(
+    45deg,
+    var(--color-mist) 0,
+    var(--color-mist) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+  --pad-asym-1: 12rem; /* lado dominante */
+  --pad-asym-2: 8rem;  /* lado corto (asimetría intencional) */
+}
+
+/* =========================================================================
+ * RESET INSTITUCIONAL — más laxo que v1/v2
+ *
+ * Cambios respecto a versiones anteriores:
+ *   - Permito border-radius (sin imponerlo a 0 globalmente)
+ *   - Permito box-shadow editorial sutil
+ *   - Mantengo márgenes/paddings reset
+ * =======================================================================*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis controla */
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "ss01" 1, "cv11" 1, "kern" 1;
+}
+
+body {
+  background: var(--color-obsidian);
+  color: var(--color-paper);
+  font-family: var(--font-instrument-sans), -apple-system, "SF Pro Text",
+    "Helvetica Neue", sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Grano de papel de archivo permanente. Muy sutil. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--texture-grain);
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+::selection {
+  background: var(--color-paper);
+  color: var(--color-obsidian);
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-paper);
+  outline-offset: 3px;
+}
+
+/* =========================================================================
+ * UTILIDADES BASE
+ * =======================================================================*/
+@layer utilities {
+  .container-hyperion {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+  }
+
+  .container-narrow {
+    width: 100%;
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+  }
+
+  /* Font helpers */
+  .font-display,
+  .font-sans {
+    font-family: var(--font-instrument-sans);
+  }
+  .font-serif {
+    font-family: var(--font-instrument-serif);
+  }
+  .font-mono {
+    font-family: var(--font-jetbrains-mono);
+  }
+
+  /* Editorial italic — único lugar donde se permite serif/italic */
+  .editorial-serif {
+    font-family: var(--font-instrument-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  /* ---------- v5 · Modo claro "documento" ----------
+   * Invierte el contexto: fondo bone, tinta ink, y redefine los tokens de
+   * borde a su versión oscura-sobre-claro para que los componentes que leen
+   * --hairline / --panel-border sigan funcionando sin cambios dentro de la
+   * sección clara. */
+  .section-light {
+    background: var(--color-bone);
+    color: var(--color-ink);
+    --hairline: rgba(20, 20, 15, 0.14);
+    --hairline-strong: rgba(20, 20, 15, 0.24);
+    --panel-border: rgba(20, 20, 15, 0.16);
+    /* En claro, "mist" debe oscurecerse (si no, gris claro sobre bone = ilegible).
+       Override local: gris oscuro que pasa AA (~5.2:1) sobre bone. */
+    --color-mist: #5f6266;
+    /* El dorado claro (#b8924a) sobre bone solo da ~2.5:1. Oscurecemos a un oro
+       antiguo profundo (~4.7:1 AA) para indices/labels en secciones claras. */
+    --color-auctoritas: #806230;
+  }
+
+  /* Lift visual hover (Hermès — un nudge muy sutil) */
+  .lift-on-hover {
+    transition:
+      transform var(--duration-swift) var(--ease-cine),
+      opacity var(--duration-swift) var(--ease-cine);
+  }
+  .lift-on-hover:hover {
+    transform: translateY(-2px);
+  }
+
+  /* ---------- v5 · Ola2 · Helpers de corte (clip-path) ----------
+   * Cortes diagonales estilo Palantir/Anduril como utilidades sueltas.
+   * El tamaño del notch se controla con --cut (default 16px). Nota: estos
+   * helpers recortan también cualquier border; para un panel con borde
+   * limpio usa el componente CutPanel (técnica de doble capa). */
+  .cut-tr {
+    --cut: 16px;
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--cut)) 0,
+      100% var(--cut),
+      100% 100%,
+      0 100%
+    );
+  }
+  .cut-bl {
+    --cut: 16px;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut))
+    );
+  }
+}
+
+/* =========================================================================
+ * KEYFRAMES INSTITUCIONALES
+ * =======================================================================*/
+@keyframes hyperion-breathe {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes hyperion-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hyperion-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================================
+ * RESPONSIVO
+ * =======================================================================*/
+@media (max-width: 900px) {
+  .hyperion-nav__desktop {
+    display: none !important;
+  }
+  .hyperion-nav__toggle {
+    display: inline-block !important;
+  }
+  .hyperion-nav__panel {
+    display: block !important;
+  }
+}
+
+/* Mobile-first: reduce densidad de sección, padding y la escala tipográfica
+ * gigante para que los clamp no revienten en anchos chicos (390-768px). */
+@media (max-width: 768px) {
+  :root {
+    --spacing-section: 7rem;
+    --spacing-section-sm: 4.5rem;
+    --container-pad: 5vw;
+    /* Escala display reducida: el min de los clamp baja para tablets/phones */
+    --text-display: clamp(64px, 12vw, 120px);
+    --text-hero: clamp(48px, 11vw, 100px);
+    --text-headline: clamp(36px, 8vw, 64px);
+    --text-number: clamp(72px, 16vw, 140px);
+    --text-6xl: 64px;
+    --text-5xl: 52px;
+    /* Ola2 · paddings asimétricos reducidos en tablet/phone */
+    --pad-asym-1: 7rem;
+    --pad-asym-2: 4.5rem;
+  }
+}
+
+@media (max-width: 540px) {
+  :root {
+    --spacing-section: 5rem;
+    --spacing-section-sm: 3.5rem;
+    --container-pad: 22px;
+    /* En 390px de ancho los display no deben superar ~72px */
+    --text-display: clamp(46px, 13vw, 72px);
+    --text-hero: clamp(40px, 12vw, 64px);
+    --text-headline: clamp(30px, 9vw, 46px);
+    --text-number: clamp(56px, 16vw, 92px);
+    --text-6xl: 48px;
+    --text-5xl: 40px;
+    --text-4xl: 36px;
+    /* Ola2 · paddings asimétricos mínimos en 390px */
+    --pad-asym-1: 5rem;
+    --pad-asym-2: 3.25rem;
+  }
+}
+
+/* =========================================================================
+ * MOTION PREFERENCES
+ * =======================================================================*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

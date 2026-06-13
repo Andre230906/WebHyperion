@@ -1,0 +1,10 @@
+# Carpeta reservada para los assets de video definitivos:
+#   - hero-dolly.mp4         → scroll-bound del hero (200vh)
+#   - ontologia-preview.mp4  → loop en la página interna
+#   - atlas-preview.mp4
+#   - polaris-preview.mp4
+#   - victoria-preview.mp4
+#   - datacenter.mp4         → opcional para Cómputo Soberano
+#   - equipo-siluetas.mp4    → opcional para sección Equipo
+#
+# Encodear con: ffmpeg -i in.mov -c:v libx264 -crf 22 -g 2 -preset slow -movflags +faststart out.mp4

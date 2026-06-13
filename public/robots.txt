@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# No sitemap — coherente con doctrina de discreción institucional.
